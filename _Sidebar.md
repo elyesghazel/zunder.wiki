@@ -7,5 +7,6 @@
 - [Plugins](Plugins)
 - [Development](Development)
 - [Troubleshooting](Troubleshooting)
+- [Roadmap](Roadmap)
 
 [Repository](https://github.com/elyesghazel/zunder) · [Releases](https://github.com/elyesghazel/zunder/releases)

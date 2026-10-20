@@ -1,5 +1,25 @@
 # Installation
 
+The quick way, on any distro:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/elyesghazel/zunder/main/get.sh | sh
+```
+
+| Option | What it does |
+|--------|--------------|
+| `… \| sh` | install or update, then run `zunder setup` |
+| `… \| sh -s -- --no-setup` | install or update only |
+| `… \| sh -s -- --uninstall` | remove zunder; your config stays |
+| `ZUNDER_BIN_DIR=/path … \| sh` | where the binary goes on non-Arch distros (default `~/.local/bin`) |
+
+Arch gets the release package through pacman. Everything else gets the binary built on
+Debian 13, which needs glibc 2.41+ (Debian 13, Ubuntu 25.04, Fedora 42, openSUSE Tumbleweed or
+newer) plus gtk4 and gtk4-layer-shell from the distro; the script checks both and prints the
+install command. Downloads are checked against the release's `SHA256SUMS`.
+
+The sections below are the manual ways.
+
 zunder needs Hyprland, GTK 4.14 or newer and gtk4-layer-shell. Everything else is optional.
 
 | Dependency | Needed for | Arch package |
@@ -48,6 +68,23 @@ cd zunder-0.1.0
 Fedora: `sudo dnf install gtk4 gtk4-layer-shell`. On Debian and Ubuntu, check that your release
 has GTK 4.14+ and packages gtk4-layer-shell (`apt search gtk4-layer-shell`); older releases
 don't.
+
+## macOS (early)
+
+Apple Silicon only for now. Download `zunder-<version>-macos-arm64.dmg` from the
+[latest release](https://github.com/elyesghazel/zunder/releases), open it and drag `zunder` to
+Applications. The app isn't signed, so the first time right-click it and choose Open (or run
+`xattr -dr com.apple.quarantine /Applications/zunder.app`).
+
+The launcher, apps, search, calculator, conversion, time, emoji, files, plugins, themes and
+settings work. The window switcher, previews and global shortcuts don't exist on macOS yet, so
+start it from Spotlight or a hotkey tool like skhd (`zunder toggle`).
+
+## Windows (early)
+
+Download `zunder-<version>-windows-x86_64.zip`, unzip it anywhere and run `zunder.cmd`. Same
+state as macOS: everything except the window switcher, previews and global shortcuts. Pin
+`zunder.cmd` to the taskbar or give a shortcut to it a key combination in its Properties.
 
 ## From source
 
